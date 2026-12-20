@@ -26,6 +26,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            flipbook
+            .github/workflows
+          sparse-checkout-cone-mode: true
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload flipbook site
