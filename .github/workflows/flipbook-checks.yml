@@ -20,13 +20,44 @@ jobs:
           sparse-checkout: |
             flipbook
             .github/workflows
-          sparse-checkout-cone-mode: true
+            小学/数学/人教版/义务教育教科书 · 数学二年级上册.pdf
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Render textbook pages for browser tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          PDF='小学/数学/人教版/义务教育教科书 · 数学二年级上册.pdf'
+          mkdir -p flipbook/assets/grade2-time /tmp/grade2-pages
+          pdftoppm -f 95 -l 100 -jpeg -jpegopt quality=82 -r 110 "$PDF" /tmp/grade2-pages/page
+          for file in /tmp/grade2-pages/page-*.jpg; do
+            number="${file##*/page-}"
+            number="${number%.jpg}"
+            number=$((10#$number))
+            cp "$file" "flipbook/assets/grade2-time/page-$number.jpg"
+          done
+          test "$(find flipbook/assets/grade2-time -name '*.jpg' | wc -l)" -eq 6
       - name: Check inline script syntax
         run: |
           sed -n '/<script>/,/<\\/script>/p' flipbook/index.html | sed '1d;$d' > /tmp/flipbook.js
           node --check /tmp/flipbook.js
       - name: Run smoke tests
-        run: node --test flipbook/tests/*.test.mjs
+        run: node --test flipbook/tests/smoke.test.mjs
+      - name: Install Chromium for browser tests
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Run desktop and mobile browser tests
+        run: |
+          python3 -m http.server 4173 --directory flipbook >/tmp/flipbook-server.log 2>&1 &
+          sleep 2
+          node --test flipbook/tests/browser.test.mjs
+      - name: Upload visual self-review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade2-time-visual-review
+          path: artifacts/*.png
+          if-no-files-found: ignore
