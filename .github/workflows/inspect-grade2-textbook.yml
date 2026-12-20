@@ -19,7 +19,7 @@ jobs:
           sparse-checkout: |
             小学/数学/人教版/义务教育教科书 · 数学二年级上册.pdf
           sparse-checkout-cone-mode: false
-      - name: Extract page text and create page map
+      - name: Extract page text and render sample pages
         shell: bash
         run: |
           sudo apt-get update
@@ -39,16 +39,26 @@ jobs:
                   output.append(f"PAGE {number:>3}: " + " | ".join(lines[:6])[:320])
           Path("page-map.txt").write_text("\\n".join(output), encoding="utf-8")
           PY
+          mkdir -p rendered-pages
+          pdftoppm -f 95 -l 100 -jpeg -jpegopt quality=82 -r 110 "$PDF" rendered-pages/time
+          for file in rendered-pages/time-*.jpg; do
+            number=$(basename "$file" | sed -E 's/time-0*([0-9]+)\\.jpg/\\1/')
+            mv "$file" "rendered-pages/page-$number.jpg"
+          done
           {
             echo '## 人教版小学数学二年级上册：页码与内容索引'
             echo
             cat /tmp/pdfinfo.txt
             echo
-            echo '每页前几行文字（用于确定适合做互动扩展的知识点）：'
+            echo '每页前几行文字：'
             cat page-map.txt
+            echo
+            echo '已渲染 PDF 第 95–100 页，供交互样板设计使用。'
           } >> "$GITHUB_STEP_SUMMARY"
-      - name: Upload extracted page map
+      - name: Upload page map and rendered pages
         uses: actions/upload-artifact@v4
         with:
-          name: grade2-math-page-map
-          path: page-map.txt
+          name: grade2-math-sample-pages
+          path: |
+            page-map.txt
+            rendered-pages/*.jpg
