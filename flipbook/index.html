@@ -114,12 +114,12 @@ h1{font:500 clamp(25px,3vw,35px) Georgia,"Songti SC",serif;margin:7px 0 4px}
 </main>
 <script>
 const pages = [
-  {pdf:95, printed:90, heading:"数一数，填一填", points:[{id:"minute",label:"分针走一小格",x:0.74,y:0.43}]},
-  {pdf:96, printed:91, heading:"认识几时几分", points:[{id:"five",label:"每个大格是5分钟",x:0.73,y:0.42}]},
-  {pdf:97, printed:92, heading:"时间与生活", points:[{id:"daily",label:"把时间放进一天",x:0.74,y:0.42}]},
-  {pdf:98, printed:93, heading:"练习与观察", points:[]},
-  {pdf:99, printed:94, heading:"看时间，安排事情", points:[{id:"read",label:"读出钟面上的时间",x:0.74,y:0.43}]},
-  {pdf:100, printed:95, heading:"回顾与应用", points:[]}
+  {pdf:95, printed:90, heading:"数一数，填一填", points:[{id:"minute",label:"分针走一小格，就是1分钟",x:0.34,y:0.49}]},
+  {pdf:96, printed:91, heading:"从4时开始数", points:[{id:"five",label:"相邻两个数字之间是5分钟",x:0.55,y:0.17}]},
+  {pdf:97, printed:92, heading:"时间与生活", points:[{id:"daily",label:"先后顺序也藏在时间里",x:0.51,y:0.18}]},
+  {pdf:98, printed:93, heading:"练习二十三", points:[{id:"read",label:"把钟面读成时间",x:0.52,y:0.69}]},
+  {pdf:99, printed:94, heading:"安排自己的活动", points:[{id:"schedule",label:"活动时间表",x:0.51,y:0.51}]},
+  {pdf:100, printed:95, heading:"回顾与发现", points:[{id:"quarter",label:"一刻钟和半小时",x:0.80,y:0.42}]}
 ];
 let current=0, activePoint=null, minuteValue=0, dragClock=false;
 const $=id=>document.getElementById(id);
@@ -150,10 +150,12 @@ function openPoint(id){
     minute:{title:"分针走一小格",subtitle:"先别急着背结论。让我们观察分针走过一个小格，钟面发生了什么。",html:minuteLesson()},
     five:{title:"每个大格是5分钟",subtitle:"分针从一个数字走到下一个数字，中间经过了5个小格。",html:fiveLesson()},
     daily:{title:"把时间放进一天",subtitle:"钟面不只是数字，它也帮助我们理解生活中的先后和安排。",html:dailyLesson()},
-    read:{title:"读出钟面上的时间",subtitle:"先看时针走到哪里，再看分针指向哪里。",html:minuteLesson(true)}
+    read:{title:"读出钟面上的时间",subtitle:"先看时针走到哪里，再看分针指向哪里。",html:minuteLesson("试着读一读","拖动分针，观察时针的位置。时间不是静止的，分针每走一小格，就过去了1分钟。")},
+    schedule:{title:"给活动安排时间",subtitle:"把活动和时间连起来，看看一段时间里可以安排哪些事情。",html:scheduleLesson()},
+    quarter:{title:"一刻钟和半小时",subtitle:"生活中常说的一刻钟、半小时，都可以在钟面上找到。",html:quarterLesson()}
   }[id];
   $("panelTitle").textContent=content.title;$("panelSubtitle").textContent=content.subtitle;$("panelBody").innerHTML=content.html;
-  if(id==="minute"||id==="five"||id==="read") initClock(id==="five"?20:id==="read"?35:0);
+  if(id==="minute"||id==="five"||id==="read"||id==="quarter") initClock(id==="five"?20:id==="read"?35:id==="quarter"?15:0);
 }
 function clockMarkup(){
   let marks="";
@@ -166,14 +168,20 @@ function clockMarkup(){
   for(let i=1;i<=12;i++){const a=i*Math.PI/6-Math.PI/2;const x=120+Math.cos(a)*78,y=120+Math.sin(a)*78+5;numbers+='<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="15" fill="#4d4a40" font-family="Georgia">'+i+'</text>';}
   return '<svg id="clockFace" viewBox="0 0 240 240" role="img" aria-label="可以拖动分针的钟面"><circle cx="120" cy="120" r="113" fill="#fffdf8" stroke="#d9d1c3" stroke-width="2"/>'+marks+numbers+'<line id="hourHand" x1="120" y1="126" x2="120" y2="70" stroke="#53644e" stroke-width="7" stroke-linecap="round"/><line id="minuteHand" x1="120" y1="130" x2="120" y2="32" stroke="#a65e42" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="120" r="6" fill="#a65e42"/><circle cx="120" cy="120" r="2.5" fill="#fff"/></svg>';
 }
-function minuteLesson(reading=false){
-  return '<div class="lesson-kicker">INTERACTIVE CLOCK</div><h3 class="lesson-title">'+(reading?'试着读一读':'让分针走一步')+'</h3><p class="lesson-copy">'+(reading?'试着拨动分针，观察时针的位置如何变化。':'把分针从12开始，轻轻拖到旁边的下一个小刻度。不要急，留意它走过了几个小格。')+'</p><div class="clock-card"><div class="clock-wrap">'+clockMarkup()+'</div><div class="clock-time" id="clockTime">3:00</div><div class="clock-caption" id="clockCaption">从 3:00 开始观察</div><div class="range-wrap"><input id="minuteRange" type="range" min="0" max="60" step="1" value="0" aria-label="分针经过的分钟数"><div class="range-labels"><span>3:00</span><span>4:00</span></div></div><div class="clock-actions"><button class="mini-btn" data-step="1">走1小格</button><button class="mini-btn" data-step="5">走5小格</button><button class="mini-btn primary" data-step="60">转一圈</button><button class="mini-btn" id="clockReset">重新开始</button></div></div><div class="observation" id="observation">试着拖动钟面上的分针，或使用下方滑杆。观察它走过了多少个小格。</div><div class="concept-row"><div class="concept-num">1</div><div><b>先看分针</b><br>分针走过一个小格，表示经过1分钟。</div></div><div class="concept-row"><div class="concept-num">2</div><div><b>再看时针</b><br>分针慢慢走，时针也在悄悄向前移动。</div></div>';
+function minuteLesson(title="让分针走一步",copy="把分针从12开始，轻轻拖到旁边的下一个小刻度。留意它走过了几个小格。"){
+  return '<div class="lesson-kicker">INTERACTIVE CLOCK</div><h3 class="lesson-title">'+title+'</h3><p class="lesson-copy">'+copy+'</p><div class="clock-card"><div class="clock-wrap">'+clockMarkup()+'</div><div class="clock-time" id="clockTime">3:00</div><div class="clock-caption" id="clockCaption">从 3:00 开始观察</div><div class="range-wrap"><input id="minuteRange" type="range" min="0" max="60" step="1" value="0" aria-label="分针经过的分钟数"><div class="range-labels"><span>3:00</span><span>4:00</span></div></div><div class="clock-actions"><button class="mini-btn" data-step="1">走1小格</button><button class="mini-btn" data-step="5">走5小格</button><button class="mini-btn primary" data-step="60">转一圈</button><button class="mini-btn" id="clockReset">重新开始</button></div></div><div class="observation" id="observation">试着拖动钟面上的分针，或使用下方滑杆。观察它走过了多少个小格。</div><div class="concept-row"><div class="concept-num">1</div><div><b>先看分针</b><br>分针走过一个小格，表示经过1分钟。</div></div><div class="concept-row"><div class="concept-num">2</div><div><b>再看时针</b><br>分针慢慢走，时针也在悄悄向前移动。</div></div>';
 }
 function fiveLesson(){
-  return '<div class="lesson-kicker">COUNT BY FIVE</div><h3 class="lesson-title">一个数字，代表5分钟</h3><p class="lesson-copy">看一看钟面上相邻两个数字之间有几个小格。可以从12开始，跟着分针一格一格数。</p>'+minuteLesson(false);
+  return minuteLesson("从12开始数5分钟","从12走到1，分针经过5个小格。试着再走到2、3、4，看看每次经过多少分钟。");
 }
 function dailyLesson(){
-  return '<div class="lesson-kicker">TIME IN DAILY LIFE</div><h3 class="lesson-title">时间帮我们安排一天</h3><p class="lesson-copy">同样的钟面，可以记录起床、上学、吃饭和休息。时间把生活中的事情连接起来。</p><div class="timeline"><div class="timeline-item"><time>7:00</time><span>起床，开始新的一天</span></div><div class="timeline-item"><time>8:00</time><span>到学校，开始学习</span></div><div class="timeline-item"><time>12:00</time><span>午餐和休息</span></div><div class="timeline-item"><time>16:30</time><span>放学，安排自己的时间</span></div><div class="timeline-item"><time>20:30</time><span>整理书包，准备休息</span></div></div><div class="prompt">想一想：你的一天里，哪件事情有固定的时间？钟表怎样帮助你记住它？</div>';
+  return '<div class="lesson-kicker">TIME IN DAILY LIFE</div><h3 class="lesson-title">先后顺序也藏在时间里</h3><p class="lesson-copy">做完一件事，再去做下一件事。把钟面上的时间连起来，就能看见事情发生的先后。</p><div class="timeline"><div class="timeline-item"><time>9:00</time><span>做完作业</span></div><div class="timeline-item"><time>9:15</time><span>和伙伴去踢球</span></div><div class="timeline-item"><time>10:30</time><span>一起去看木偶剧</span></div></div><div class="prompt">试着说一说：从9:00到9:15，经过了多少分钟？从9:15到10:30呢？</div>';
+}
+function scheduleLesson(){
+  return '<div class="lesson-kicker">MAKE A PLAN</div><h3 class="lesson-title">把活动和时间连起来</h3><p class="lesson-copy">一天里有很多事情。看看下面这份活动安排，留意每件事情开始和结束的时间。</p><div class="timeline"><div class="timeline-item"><time>3:00–3:20</time><span>读书</span></div><div class="timeline-item"><time>3:30–4:00</time><span>练琴</span></div><div class="timeline-item"><time>4:10–4:35</time><span>做作业</span></div><div class="timeline-item"><time>4:45–5:30</time><span>玩</span></div></div><div class="prompt">观察这些安排：每项活动持续的时间一样长吗？活动之间有没有留出休息时间？</div>';
+}
+function quarterLesson(){
+  return '<div class="lesson-kicker">TIME WORDS</div><h3 class="lesson-title">一刻钟，就是15分钟</h3><p class="lesson-copy">生活里常说“一刻钟”“半小时”。拖动分针，看看15分钟和30分钟在钟面上分别走过多远。</p>'+minuteLesson("拖动分针，看看一刻钟","从3:00开始，分针走到3，经过15分钟，也就是一刻钟。继续走到6，就是30分钟，也叫半小时。");
 }
 function initClock(start){
   minuteValue=start;drawClock();
@@ -193,7 +201,7 @@ function setClockFromPointer(e){
   minuteValue=Math.max(0,Math.min(60,Math.round(deg/6)));drawClock();
 }
 function drawClock(){
-  const minute=Math.max(0,Math.min(60,minuteValue)),hourAngle=-90+(3+minute/60)*30,minuteAngle=-90+minute*6;
+  const minute=Math.max(0,Math.min(60,minuteValue)),hourAngle=90+minute*0.5,minuteAngle=minute*6;
   const h=$("hourHand"),m=$("minuteHand");if(!h||!m)return;
   h.setAttribute("transform","rotate("+hourAngle+" 120 120)");
   m.setAttribute("transform","rotate("+minuteAngle+" 120 120)");
