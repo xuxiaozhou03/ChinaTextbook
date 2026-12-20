@@ -1,0 +1,32 @@
+name: Flipbook checks
+
+on:
+  pull_request:
+    paths:
+      - "flipbook/**"
+      - ".github/workflows/flipbook-checks.yml"
+  push:
+    branches: [feat/textbook-flipbook-mvp]
+    paths:
+      - "flipbook/**"
+      - ".github/workflows/flipbook-checks.yml"
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            flipbook
+            .github/workflows
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check module syntax
+        run: |
+          sed -n '/<script type="module">/,/<\/script>/p' flipbook/index.html | sed '1d;$d' > /tmp/flipbook.mjs
+          node --check /tmp/flipbook.mjs
+      - name: Run smoke tests
+        run: node --test flipbook/tests/*.test.mjs
