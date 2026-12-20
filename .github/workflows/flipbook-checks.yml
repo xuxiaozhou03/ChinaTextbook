@@ -6,7 +6,7 @@ on:
       - "flipbook/**"
       - ".github/workflows/flipbook-checks.yml"
   push:
-    branches: [feat/textbook-flipbook-mvp]
+    branches: [master, feat/textbook-flipbook-mvp]
     paths:
       - "flipbook/**"
       - ".github/workflows/flipbook-checks.yml"
@@ -24,9 +24,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check module syntax
+      - name: Check inline script syntax
         run: |
-          sed -n '/<script type="module">/,/<\/script>/p' flipbook/index.html | sed '1d;$d' > /tmp/flipbook.mjs
-          node --check /tmp/flipbook.mjs
+          sed -n '/<script>/,/<\\/script>/p' flipbook/index.html | sed '1d;$d' > /tmp/flipbook.js
+          node --check /tmp/flipbook.js
       - name: Run smoke tests
         run: node --test flipbook/tests/*.test.mjs
