@@ -1,62 +1,218 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f1ede5"><title>纸间 · 互动教材</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3efe6">
+<title>纸间 · 二年级数学认识时间</title>
 <style>
-:root{--ink:#292820;--muted:#827f73;--paper:#fffdf8;--bg:#f1ede5;--line:#e5dfd3;--accent:#a75e41;--olive:#68735e}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 50% 40%,#faf7f0,#eae5db);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
-header{height:62px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ded8cc;background:#f8f5efdd;backdrop-filter:blur(12px)}
-.brand{font:22px Georgia,serif;letter-spacing:.06em}.brand b{display:inline-grid;place-items:center;width:29px;height:29px;border:1px solid var(--accent);border-radius:4px 8px 8px 4px;color:var(--accent);font-size:16px;margin-right:8px}
-button{font:inherit;cursor:pointer}.btn{border:1px solid var(--line);background:#fffaf2;color:#555246;border-radius:9px;padding:9px 13px;font-size:13px}.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}.btn.active{background:#f5e7df;color:#8b4d35;border-color:#d9b4a1}
-main{width:min(1120px,100%);min-height:calc(100dvh - 62px);margin:auto;padding:26px 22px 18px;display:flex;flex-direction:column;gap:16px}
-.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--olive);font-weight:700}.intro{display:flex;justify-content:space-between;align-items:end;gap:15px}.intro h1{font:500 clamp(24px,3vw,34px) Georgia,"Songti SC",serif;margin:7px 0 4px}.intro p{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
-.stage{flex:1;min-height:350px;display:grid;place-items:center;perspective:1400px}.empty{width:min(500px,100%);padding:48px 24px;text-align:center;border:1px dashed #c9c1b2;border-radius:18px;background:#fffaf4aa}.empty .glyph{font-size:42px;color:var(--accent)}.empty h2{font:500 24px Georgia,serif;margin:12px 0 8px}.empty p{font-size:13px;color:var(--muted);line-height:1.8;max-width:360px;margin:0 auto 20px}
-.book{display:none;position:relative;filter:drop-shadow(0 16px 22px #544b3b24)}.book.ready{display:block}.page{position:relative;overflow:hidden;touch-action:pan-y;background:var(--paper);border:1px solid #ded8cd;box-shadow:inset 9px 0 18px -18px #4b4134;transition:transform .2s,opacity .2s}.page.turn{transform:rotateY(-5deg) translateX(-7px);opacity:.86}canvas{display:block;max-width:100%;height:auto}.pins{position:absolute;inset:0;pointer-events:none}.pin{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border:2px solid white;border-radius:50%;background:var(--accent);color:white;box-shadow:0 2px 12px #30251e55;font-weight:700}
-.controls{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}.square{width:38px;height:38px;border:1px solid var(--line);border-radius:9px;background:#fffaf3;color:#555;font-size:18px}.square:disabled{opacity:.3}.pagefield{width:52px;padding:8px 4px;border:1px solid var(--line);border-radius:8px;text-align:center;background:#fffaf3}.count{font-size:13px;color:#716d61;font-variant-numeric:tabular-nums}.hint,.status{text-align:center;color:#8d887b;font-size:12px;line-height:1.6;min-height:16px}.file{display:none}
-.backdrop{position:fixed;inset:0;background:#24231f55;z-index:4;opacity:0;pointer-events:none;transition:opacity .2s}.backdrop.open{opacity:1;pointer-events:auto}.drawer{position:fixed;z-index:5;right:0;top:0;height:100dvh;width:min(420px,93vw);background:#fffdf8;box-shadow:-12px 0 38px #29251d20;transform:translateX(105%);transition:transform .24s;display:flex;flex-direction:column}.drawer.open{transform:translateX(0)}.dhead{padding:22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.dhead small{color:var(--olive);font-size:11px;letter-spacing:.12em}.dhead h2{font:500 23px Georgia,serif;margin:5px 0 0}.close{border:0;border-radius:50%;width:34px;height:34px;background:#f0ece4;font-size:20px;color:#6c675b}.dbody{padding:20px 22px;overflow:auto;flex:1}.dbody label{display:block;font-size:12px;color:#777366;margin:0 0 7px}.dbody input,.dbody textarea{width:100%;padding:11px 12px;border:1px solid #e3ddd1;border-radius:9px;background:#fffefa;margin-bottom:16px;font:inherit;font-size:14px}.dbody textarea{min-height:190px;line-height:1.7;resize:vertical}.dactions{display:flex;gap:8px;padding:14px 22px;border-top:1px solid var(--line)}.dactions button{flex:1}.danger{border:1px solid #ead2c9;color:#a34f38;background:#fff8f4;border-radius:9px}
-@media(max-width:640px){header{height:55px;padding:0 13px}.brand{font-size:19px}main{min-height:calc(100dvh - 55px);padding:16px 12px 12px;gap:12px}.intro h1{font-size:24px}.intro p{font-size:12px}.stage{min-height:260px}.empty{padding:38px 16px}.controls{gap:7px}.square{width:36px;height:36px}}
+:root{--ink:#282820;--muted:#817d70;--paper:#fffdf8;--bg:#f1ede5;--line:#e5dfd3;--accent:#a65e42;--olive:#66745c;--gold:#d6a64c}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 45% 20%,#faf8f2,#eae5dc);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+button,input{font:inherit}button{cursor:pointer}
+header{height:62px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ded8cc;background:#faf8f2dd;backdrop-filter:blur(12px)}
+.brand{font:22px Georgia,"Songti SC",serif;letter-spacing:.04em}.brand b{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--accent);border-radius:5px 9px 9px 5px;color:var(--accent);font-size:16px;margin-right:8px}
+.head-meta{font-size:12px;color:var(--muted)}
+main{width:min(1320px,100%);margin:auto;padding:24px 24px 28px}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--olive);font-weight:700}
+h1{font:500 clamp(25px,3vw,35px) Georgia,"Songti SC",serif;margin:7px 0 4px}
+.subtitle{font-size:13px;color:var(--muted);margin:0;line-height:1.65}
+.edition{font-size:11px;color:#777365;border:1px solid var(--line);padding:8px 11px;border-radius:20px;white-space:nowrap;background:#fffaf2}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:stretch}
+.reader{min-width:0;background:#e9e4daaa;border:1px solid #ddd6c9;border-radius:17px;padding:16px;display:flex;flex-direction:column;min-height:650px}
+.book-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 3px 13px}
+.book-top strong{font:500 17px Georgia,"Songti SC",serif}
+.book-top span{font-size:11px;color:var(--muted)}
+.page-stage{flex:1;min-height:0;display:grid;place-items:center;perspective:1200px}
+.page-paper{position:relative;width:min(100%,520px);max-height:calc(100vh - 245px);aspect-ratio:521.577/737.008;background:var(--paper);box-shadow:0 14px 30px #514b3f24,0 2px 6px #514b3f12;border:1px solid #d9d2c6;overflow:hidden;transform-origin:left center;transition:transform .22s,opacity .22s}
+.page-paper.turning{transform:rotateY(-4deg) translateX(-5px);opacity:.84}
+.page-paper img{display:block;width:100%;height:100%;object-fit:contain}
+.hotspots{position:absolute;inset:0}
+.hotspot{position:absolute;transform:translate(-50%,-50%);width:42px;height:42px;border:3px solid #fff;border-radius:50%;background:var(--accent);color:white;box-shadow:0 3px 13px #38291d55;display:grid;place-items:center;font-size:17px;animation:pulse 2.3s infinite}
+.hotspot span{position:absolute;left:48px;top:50%;transform:translateY(-50%);background:#fffdf5;border:1px solid #e7dfd1;color:#675b48;padding:6px 9px;border-radius:7px;white-space:nowrap;font-size:11px;box-shadow:0 2px 8px #30251c18}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #a65e4244,0 3px 13px #38291d55}50%{box-shadow:0 0 0 8px #a65e4200,0 3px 13px #38291d55}}
+.page-controls{display:flex;align-items:center;justify-content:center;gap:10px;padding-top:15px}
+.square{width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:#fffaf3;color:#514c41;font-size:19px}
+.square:disabled{opacity:.35;cursor:default}
+.page-count{font-size:12px;color:#6f6a5e;font-variant-numeric:tabular-nums;min-width:90px;text-align:center}
+.progress{height:3px;background:#dcd5c8;border-radius:4px;overflow:hidden;margin:12px 8px 0}
+.progress i{display:block;height:100%;background:var(--accent);width:16.66%;transition:width .2s}
+.explore{background:#fffdf8;border:1px solid var(--line);border-radius:17px;min-height:650px;display:flex;flex-direction:column;overflow:hidden}
+.explore-head{padding:21px 22px 17px;border-bottom:1px solid var(--line)}
+.explore-head .eyebrow{letter-spacing:.14em}
+.explore-head h2{font:500 22px Georgia,"Songti SC",serif;margin:8px 0 5px}
+.explore-head p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.explore-body{padding:18px 21px 22px;overflow:auto;flex:1}
+.empty-panel{height:100%;min-height:320px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;color:var(--muted)}
+.empty-icon{width:58px;height:58px;border:1px solid #e4d8c7;border-radius:50%;display:grid;place-items:center;color:var(--accent);font:26px Georgia,serif;margin-bottom:15px}
+.empty-panel h3{font:500 19px Georgia,"Songti SC",serif;color:var(--ink);margin:0 0 8px}
+.empty-panel p{font-size:12px;line-height:1.8;max-width:245px;margin:0}
+.lesson-kicker{font-size:10px;letter-spacing:.15em;color:var(--olive);font-weight:700}
+.lesson-title{font:500 21px Georgia,"Songti SC",serif;margin:7px 0 9px}
+.lesson-copy{font-size:13px;line-height:1.8;color:#686456;margin:0 0 15px}
+.prompt{background:#f5f1e8;border-left:3px solid var(--gold);padding:10px 12px;border-radius:0 8px 8px 0;font-size:12px;line-height:1.7;color:#665d4e;margin:13px 0}
+.clock-card{background:#f7f4ec;border:1px solid #e7e0d3;border-radius:13px;padding:13px 12px 12px;margin:13px 0}
+.clock-wrap{width:min(100%,230px);margin:0 auto;touch-action:none}
+.clock-wrap svg{display:block;width:100%;height:auto;overflow:visible;touch-action:none;cursor:grab}
+.clock-wrap svg:active{cursor:grabbing}
+.clock-time{font:500 27px Georgia,serif;text-align:center;margin-top:3px;color:#403e35;font-variant-numeric:tabular-nums}
+.clock-caption{text-align:center;font-size:11px;color:var(--muted);margin-top:3px}
+.range-wrap{margin:14px 2px 8px}
+.range-wrap input{width:100%;accent-color:var(--accent)}
+.range-labels{display:flex;justify-content:space-between;color:#8a8477;font-size:10px}
+.clock-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.mini-btn{border:1px solid #e2dacc;background:#fffdf8;border-radius:8px;padding:8px 10px;font-size:11px;color:#625c50;flex:1}
+.mini-btn.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.observation{font-size:12px;line-height:1.75;color:#6f695d;background:#fffaf2;border:1px solid #eee6d8;padding:11px;border-radius:10px;margin-top:12px;min-height:58px}
+.concept-row{display:flex;gap:8px;align-items:center;margin:11px 0;padding:10px 0;border-bottom:1px solid #eee8dd}
+.concept-row:last-child{border:0}
+.concept-num{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#f4e9df;color:var(--accent);font:14px Georgia,serif;flex:none}
+.concept-row div:last-child{font-size:12px;line-height:1.6;color:#6f695d}
+.concept-row b{color:#38372f;font-weight:600}
+.timeline{display:grid;gap:9px;margin-top:14px}
+.timeline-item{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:center;padding:10px 11px;border:1px solid #eee7dc;border-radius:9px;background:#fffaf2}
+.timeline-item time{font:15px Georgia,serif;color:var(--accent)}
+.timeline-item span{font-size:12px;color:#696456}
+.footer-note{text-align:center;font-size:11px;color:#8c877b;margin:17px 0 0}
+@media(max-width:900px){main{padding:18px 14px}.workspace{grid-template-columns:minmax(0,1fr) 310px;gap:12px}.reader{padding:12px;min-height:590px}.explore{min-height:590px}.page-paper{max-height:calc(100vh - 220px)}}
+@media(max-width:680px){header{height:55px;padding:0 14px}.brand{font-size:19px}.head-meta{font-size:10px}main{padding:15px 10px 20px}.intro{align-items:start;margin-bottom:12px}.intro h1{font-size:25px}.subtitle{font-size:12px;max-width:280px}.edition{font-size:10px;padding:7px 9px}.workspace{display:flex;flex-direction:column;gap:10px}.reader{min-height:0;padding:10px;border-radius:13px}.book-top{padding-bottom:9px}.book-top strong{font-size:15px}.page-stage{min-height:0}.page-paper{width:min(100%,420px);max-height:58vh}.page-controls{padding-top:10px}.square{width:35px;height:35px}.progress{margin-top:9px}.explore{min-height:0;border-radius:13px}.explore-head{padding:15px 16px 12px}.explore-head h2{font-size:19px}.explore-body{padding:13px 15px 17px}.empty-panel{min-height:125px}.empty-icon{width:42px;height:42px;font-size:20px;margin-bottom:8px}.empty-panel h3{font-size:17px}.empty-panel p{max-width:290px}.clock-wrap{width:min(100%,210px)}.footer-note{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="brand"><b>纸</b>纸间</div><div><button class="btn" id="open">打开 PDF</button><button class="btn" id="mark" disabled>＋ 标记知识点</button><input class="file" id="file" type="file" accept="application/pdf,.pdf"></div></header>
+<header><div class="brand"><b>纸</b>纸间</div><div class="head-meta">人教版 · 小学数学二年级上册</div></header>
 <main>
-<section class="intro"><div><div class="eyebrow">READ · EXPLORE · DISCOVER</div><h1 id="title">让教材，成为一场探索</h1><p id="subtitle">打开一本 PDF，像读书一样翻阅；遇到知识点，再向深处探索。</p></div></section>
-<section class="stage">
-<div class="empty" id="empty"><div class="glyph">⌑</div><h2>把一本书，轻轻打开</h2><p>选择设备中的 PDF 教材。文件只在当前浏览器读取，不会上传。你可以在任意页面标记知识点，并添加扩展学习内容。</p><button class="btn primary" id="choose">选择一本 PDF</button></div>
-<div class="book" id="book"><div class="page" id="page"><canvas id="canvas"></canvas><div class="pins" id="pins"></div></div></div>
-</section>
-<div class="controls" id="controls" hidden><button class="square" id="prev" aria-label="上一页">‹</button><span class="count"><input class="pagefield" id="current" type="number" min="1" value="1"> / <span id="total">0</span></span><button class="square" id="next" aria-label="下一页">›</button><span style="height:20px;border-left:1px solid var(--line);margin:0 3px"></span><button class="square" id="minus">−</button><span class="count" id="zoom">100%</span><button class="square" id="plus">＋</button></div>
-<div class="hint">PDF 本地阅读 · 标注保存在当前设备</div><div class="status" id="status" role="status"></div>
+  <section class="intro">
+    <div><div class="eyebrow">READ · NOTICE · EXPLORE</div><h1>认识时间</h1><p class="subtitle">先读教材，再亲手拨一拨。让时间从钟面上慢慢变得清楚。</p></div>
+    <div class="edition">第七单元 · 教材原页</div>
+  </section>
+  <section class="workspace">
+    <div class="reader">
+      <div class="book-top"><strong id="pageHeading">数一数，填一填</strong><span id="printedPage">教材第 90 页</span></div>
+      <div class="page-stage">
+        <div class="page-paper" id="pagePaper">
+          <img id="bookPage" src="assets/grade2-time/page-95.jpg" alt="人教版小学数学二年级上册认识时间教材页面">
+          <div class="hotspots" id="hotspots"></div>
+        </div>
+      </div>
+      <div class="page-controls">
+        <button class="square" id="prev" aria-label="上一页" disabled>‹</button>
+        <div class="page-count"><span id="pageIndex">1</span> / 6</div>
+        <button class="square" id="next" aria-label="下一页">›</button>
+      </div>
+      <div class="progress"><i id="progressBar"></i></div>
+    </div>
+    <aside class="explore">
+      <div class="explore-head"><div class="eyebrow">DISCOVERY CORNER</div><h2 id="panelTitle">跟着教材，发现时间</h2><p id="panelSubtitle">书页上的小圆点，是可以继续探索的知识点。点一点，看看钟面会发生什么。</p></div>
+      <div class="explore-body" id="panelBody">
+        <div class="empty-panel"><div class="empty-icon">时</div><h3>从一个小发现开始</h3><p>先看看左边的教材页。遇到带有小圆点的知识位置，点开它，再亲手试一试。</p></div>
+      </div>
+    </aside>
+  </section>
+  <p class="footer-note">教材页面用于阅读参照 · 探索内容围绕本页知识展开</p>
 </main>
-<div class="backdrop" id="backdrop"></div><aside class="drawer" id="drawer"><div class="dhead"><div><small id="kicker">知识点扩展</small><h2 id="drawerTitle">创建知识点</h2></div><button class="close" id="close">×</button></div><div class="dbody"><label for="topic">知识点名称</label><input id="topic" placeholder="例如：认识二分之一"><label for="content">扩展学习内容</label><textarea id="content" placeholder="补充讲解、探索提示、生活例子，或后续互动模块入口……"></textarea><p style="font-size:12px;color:#898477;line-height:1.7">当前版本支持文字扩展。后续可将动画、互动实验和独立学习模块挂接到这里。</p></div><div class="dactions"><button class="danger" id="remove">删除标记</button><button class="btn primary" id="save">保存知识点</button></div></aside>
-<script type="module">
-import * as pdfjs from 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs';
-pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
-const $=id=>document.getElementById(id),s={pdf:null,page:1,zoom:1,key:'',notes:{},mark:false,editing:null,point:null,rendering:false};
-const canvas=$('canvas'),ctx=canvas.getContext('2d');
-const key=()=> 'paper-between:'+s.key;
-const status=t=>$('status').textContent=t;
-function notes(){try{s.notes=JSON.parse(localStorage.getItem(key())||'{}')}catch{s.notes={}}}
-function save(){try{localStorage.setItem(key(),JSON.stringify(s.notes))}catch{status('设备存储空间不足，标注未能保存。')}}
-function currentNotes(){return s.notes[String(s.page)]||[]}
-function controls(){ $('current').value=s.page;$('current').max=s.pdf.numPages;$('total').textContent=s.pdf.numPages;$('prev').disabled=s.page===1;$('next').disabled=s.page===s.pdf.numPages;$('zoom').textContent=Math.round(s.zoom*100)+'%'}
-function pins(){ $('pins').innerHTML='';currentNotes().forEach(n=>{const b=document.createElement('button');b.className='pin';b.textContent='✦';b.title=n.title;b.style.left=(n.x*100)+'%';b.style.top=(n.y*100)+'%';b.onclick=()=>edit(n.id);$('pins').append(b)})}
-async function render(){if(!s.pdf||s.rendering)return;s.rendering=true;try{const p=await s.pdf.getPage(s.page),v0=p.getViewport({scale:1}),w=Math.min(760,innerWidth-28),h=Math.min(innerHeight*.68,900),scale=Math.min(w/v0.width,h/v0.height)*s.zoom,v=p.getViewport({scale}),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.floor(v.width*d);canvas.height=Math.floor(v.height*d);canvas.style.width=v.width+'px';canvas.style.height=v.height+'px';$('page').style.width=v.width+'px';$('page').style.height=v.height+'px';await p.render({canvasContext:ctx,viewport:v,transform:d===1?null:[d,0,0,d,0,0]}).promise;pins();controls()}catch(e){status('页面渲染失败：'+e.message)}finally{s.rendering=false}}
-async function go(n){if(!s.pdf)return;const t=Math.max(1,Math.min(s.pdf.numPages,n));if(t===s.page)return;$('page').classList.add('turn');s.page=t;await render();setTimeout(()=>$('page').classList.remove('turn'),200)}
-function drawer(){ $('drawer').classList.add('open');$('backdrop').classList.add('open')}
-function close(){ $('drawer').classList.remove('open');$('backdrop').classList.remove('open');s.editing=null;s.point=null}
-function edit(id){const n=currentNotes().find(x=>x.id===id);if(!n)return;s.editing=id;s.point=null;$('kicker').textContent='知识点扩展 · 第 '+s.page+' 页';$('drawerTitle').textContent=n.title;$('topic').value=n.title;$('content').value=n.content||'';$('remove').hidden=false;drawer()}
-function add(point){s.editing=null;s.point=point;$('kicker').textContent='添加知识点 · 第 '+s.page+' 页';$('drawerTitle').textContent='创建知识点';$('topic').value='';$('content').value='';$('remove').hidden=true;drawer()}
-$('open').onclick=$('choose').onclick=()=>$('file').click();
-$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;status('正在打开教材……');try{const task=pdfjs.getDocument({data:new Uint8Array(await f.arrayBuffer())});s.pdf=await task.promise;s.page=1;s.zoom=1;s.key=f.name+':'+f.size;notes();$('title').textContent=f.name.replace(/\.pdf$/i,'');$('subtitle').textContent=s.pdf.numPages+' 页 · 仅在本机浏览器中打开';$('empty').hidden=true;$('book').classList.add('ready');$('controls').hidden=false;$('mark').disabled=false;await render();status('教材已打开。点击“标记知识点”，再点击页面中的知识点位置。')}catch(err){status('无法打开 PDF：'+err.message)}e.target.value=''};
-$('mark').onclick=()=>{s.mark=!s.mark;$('mark').classList.toggle('active',s.mark);$('mark').textContent=s.mark?'点击页面放置标记':'＋ 标记知识点';status(s.mark?'请点击页面中要扩展的知识点位置。':'已退出标注模式。')};
-canvas.onclick=e=>{if(!s.mark)return;const r=canvas.getBoundingClientRect();s.mark=false;$('mark').classList.remove('active');$('mark').textContent='＋ 标记知识点';add({x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height})};
-let touchStart=null;canvas.addEventListener('touchstart',e=>{if(s.mark)return;const t=e.changedTouches[0];touchStart={x:t.clientX,y:t.clientY}},{passive:true});canvas.addEventListener('touchend',e=>{if(!touchStart||s.mark)return;const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;touchStart=null;if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(dy)*1.25)go(dx<0?s.page+1:s.page-1)},{passive:true});
-$('save').onclick=()=>{const title=$('topic').value.trim();if(!title){$('topic').focus();return}const arr=currentNotes();if(s.editing){const n=arr.find(x=>x.id===s.editing);if(n){n.title=title;n.content=$('content').value.trim()}}else if(s.point){arr.push({id:crypto.randomUUID(),x:s.point.x,y:s.point.y,title,content:$('content').value.trim()});s.notes[String(s.page)]=arr}save();pins();close();status('知识点已保存在当前设备。')};
-$('remove').onclick=()=>{if(!s.editing)return;s.notes[String(s.page)]=currentNotes().filter(n=>n.id!==s.editing);save();pins();close();status('标记已删除。')};
-$('close').onclick=$('backdrop').onclick=close;$('prev').onclick=()=>go(s.page-1);$('next').onclick=()=>go(s.page+1);$('current').onchange=e=>go(Number(e.target.value)||1);$('minus').onclick=()=>{s.zoom=Math.max(.65,s.zoom-.15);render()};$('plus').onclick=()=>{s.zoom=Math.min(2.2,s.zoom+.15);render()};
-addEventListener('keydown',e=>{if($('drawer').classList.contains('open')){if(e.key==='Escape')close();return}if(e.key==='ArrowRight')go(s.page+1);if(e.key==='ArrowLeft')go(s.page-1)});
-let timer;addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(render,160)});
+<script>
+const pages = [
+  {pdf:95, printed:90, heading:"数一数，填一填", points:[{id:"minute",label:"分针走一小格",x:0.74,y:0.43}]},
+  {pdf:96, printed:91, heading:"认识几时几分", points:[{id:"five",label:"每个大格是5分钟",x:0.73,y:0.42}]},
+  {pdf:97, printed:92, heading:"时间与生活", points:[{id:"daily",label:"把时间放进一天",x:0.74,y:0.42}]},
+  {pdf:98, printed:93, heading:"练习与观察", points:[]},
+  {pdf:99, printed:94, heading:"看时间，安排事情", points:[{id:"read",label:"读出钟面上的时间",x:0.74,y:0.43}]},
+  {pdf:100, printed:95, heading:"回顾与应用", points:[]}
+];
+let current=0, activePoint=null, minuteValue=0, dragClock=false;
+const $=id=>document.getElementById(id);
+function renderPage(){
+  const page=pages[current], img=$("bookPage"), paper=$("pagePaper");
+  paper.classList.add("turning");
+  img.src="assets/grade2-time/page-"+page.pdf+".jpg";
+  img.alt="人教版小学数学二年级上册教材第"+page.printed+"页";
+  $("pageHeading").textContent=page.heading;
+  $("printedPage").textContent="教材第 "+page.printed+" 页";
+  $("pageIndex").textContent=current+1;
+  $("prev").disabled=current===0;$("next").disabled=current===pages.length-1;
+  $("progressBar").style.width=((current+1)/pages.length*100)+"%";
+  $("hotspots").innerHTML=page.points.map(p=>'<button class="hotspot" data-point="'+p.id+'" style="left:'+(p.x*100)+'%;top:'+(p.y*100)+'%" aria-label="'+p.label+'">✦<span>'+p.label+'</span></button>').join("");
+  $("hotspots").querySelectorAll("[data-point]").forEach(b=>b.addEventListener("click",()=>openPoint(b.dataset.point)));
+  setTimeout(()=>paper.classList.remove("turning"),220);
+  if(activePoint) closePoint();
+}
+function closePoint(){
+  activePoint=null;
+  $("panelTitle").textContent="跟着教材，发现时间";
+  $("panelSubtitle").textContent="书页上的小圆点，是可以继续探索的知识点。点一点，看看钟面会发生什么。";
+  $("panelBody").innerHTML='<div class="empty-panel"><div class="empty-icon">时</div><h3>从一个小发现开始</h3><p>先看看左边的教材页。遇到带有小圆点的知识位置，点开它，再亲手试一试。</p></div>';
+}
+function openPoint(id){
+  activePoint=id;
+  const content={
+    minute:{title:"分针走一小格",subtitle:"先别急着背结论。让我们观察分针走过一个小格，钟面发生了什么。",html:minuteLesson()},
+    five:{title:"每个大格是5分钟",subtitle:"分针从一个数字走到下一个数字，中间经过了5个小格。",html:fiveLesson()},
+    daily:{title:"把时间放进一天",subtitle:"钟面不只是数字，它也帮助我们理解生活中的先后和安排。",html:dailyLesson()},
+    read:{title:"读出钟面上的时间",subtitle:"先看时针走到哪里，再看分针指向哪里。",html:minuteLesson(true)}
+  }[id];
+  $("panelTitle").textContent=content.title;$("panelSubtitle").textContent=content.subtitle;$("panelBody").innerHTML=content.html;
+  if(id==="minute"||id==="five"||id==="read") initClock(id==="five"?20:id==="read"?35:0);
+}
+function clockMarkup(){
+  let marks="";
+  for(let i=0;i<60;i++){
+    const a=i*Math.PI/30-Math.PI/2, outer=108, inner=i%5===0?94:100;
+    const x1=120+Math.cos(a)*inner,y1=120+Math.sin(a)*inner,x2=120+Math.cos(a)*outer,y2=120+Math.sin(a)*outer;
+    marks+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(i%5===0?'#797467':'#c9c2b5')+'" stroke-width="'+(i%5===0?2.3:1.2)+'" stroke-linecap="round"/>';
+  }
+  let numbers="";
+  for(let i=1;i<=12;i++){const a=i*Math.PI/6-Math.PI/2;const x=120+Math.cos(a)*78,y=120+Math.sin(a)*78+5;numbers+='<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="15" fill="#4d4a40" font-family="Georgia">'+i+'</text>';}
+  return '<svg id="clockFace" viewBox="0 0 240 240" role="img" aria-label="可以拖动分针的钟面"><circle cx="120" cy="120" r="113" fill="#fffdf8" stroke="#d9d1c3" stroke-width="2"/>'+marks+numbers+'<line id="hourHand" x1="120" y1="126" x2="120" y2="70" stroke="#53644e" stroke-width="7" stroke-linecap="round"/><line id="minuteHand" x1="120" y1="130" x2="120" y2="32" stroke="#a65e42" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="120" r="6" fill="#a65e42"/><circle cx="120" cy="120" r="2.5" fill="#fff"/></svg>';
+}
+function minuteLesson(reading=false){
+  return '<div class="lesson-kicker">INTERACTIVE CLOCK</div><h3 class="lesson-title">'+(reading?'试着读一读':'让分针走一步')+'</h3><p class="lesson-copy">'+(reading?'试着拨动分针，观察时针的位置如何变化。':'把分针从12开始，轻轻拖到旁边的下一个小刻度。不要急，留意它走过了几个小格。')+'</p><div class="clock-card"><div class="clock-wrap">'+clockMarkup()+'</div><div class="clock-time" id="clockTime">3:00</div><div class="clock-caption" id="clockCaption">从 3:00 开始观察</div><div class="range-wrap"><input id="minuteRange" type="range" min="0" max="60" step="1" value="0" aria-label="分针经过的分钟数"><div class="range-labels"><span>3:00</span><span>4:00</span></div></div><div class="clock-actions"><button class="mini-btn" data-step="1">走1小格</button><button class="mini-btn" data-step="5">走5小格</button><button class="mini-btn primary" data-step="60">转一圈</button><button class="mini-btn" id="clockReset">重新开始</button></div></div><div class="observation" id="observation">试着拖动钟面上的分针，或使用下方滑杆。观察它走过了多少个小格。</div><div class="concept-row"><div class="concept-num">1</div><div><b>先看分针</b><br>分针走过一个小格，表示经过1分钟。</div></div><div class="concept-row"><div class="concept-num">2</div><div><b>再看时针</b><br>分针慢慢走，时针也在悄悄向前移动。</div></div>';
+}
+function fiveLesson(){
+  return '<div class="lesson-kicker">COUNT BY FIVE</div><h3 class="lesson-title">一个数字，代表5分钟</h3><p class="lesson-copy">看一看钟面上相邻两个数字之间有几个小格。可以从12开始，跟着分针一格一格数。</p>'+minuteLesson(false);
+}
+function dailyLesson(){
+  return '<div class="lesson-kicker">TIME IN DAILY LIFE</div><h3 class="lesson-title">时间帮我们安排一天</h3><p class="lesson-copy">同样的钟面，可以记录起床、上学、吃饭和休息。时间把生活中的事情连接起来。</p><div class="timeline"><div class="timeline-item"><time>7:00</time><span>起床，开始新的一天</span></div><div class="timeline-item"><time>8:00</time><span>到学校，开始学习</span></div><div class="timeline-item"><time>12:00</time><span>午餐和休息</span></div><div class="timeline-item"><time>16:30</time><span>放学，安排自己的时间</span></div><div class="timeline-item"><time>20:30</time><span>整理书包，准备休息</span></div></div><div class="prompt">想一想：你的一天里，哪件事情有固定的时间？钟表怎样帮助你记住它？</div>';
+}
+function initClock(start){
+  minuteValue=start;drawClock();
+  const range=$("minuteRange");
+  range.addEventListener("input",()=>{minuteValue=Number(range.value);drawClock()});
+  document.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>{minuteValue=Math.min(60,minuteValue+Number(b.dataset.step));drawClock()}));
+  $("clockReset").addEventListener("click",()=>{minuteValue=0;drawClock()});
+  const face=$("clockFace");
+  face.addEventListener("pointerdown",e=>{dragClock=true;face.setPointerCapture(e.pointerId);setClockFromPointer(e)});
+  face.addEventListener("pointermove",e=>{if(dragClock)setClockFromPointer(e)});
+  face.addEventListener("pointerup",()=>dragClock=false);
+  face.addEventListener("pointercancel",()=>dragClock=false);
+}
+function setClockFromPointer(e){
+  const rect=$("clockFace").getBoundingClientRect(),x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2;
+  let deg=Math.atan2(x,-y)*180/Math.PI;if(deg<0)deg+=360;
+  minuteValue=Math.max(0,Math.min(60,Math.round(deg/6)));drawClock();
+}
+function drawClock(){
+  const minute=Math.max(0,Math.min(60,minuteValue)),hourAngle=-90+(3+minute/60)*30,minuteAngle=-90+minute*6;
+  const h=$("hourHand"),m=$("minuteHand");if(!h||!m)return;
+  h.setAttribute("transform","rotate("+hourAngle+" 120 120)");
+  m.setAttribute("transform","rotate("+minuteAngle+" 120 120)");
+  $("minuteRange").value=minute;
+  const hour=3+Math.floor(minute/60),mins=minute%60;
+  $("clockTime").textContent=hour+":"+String(mins).padStart(2,"0");
+  $("clockCaption").textContent=minute===0?"从3:00开始观察":minute===60?"分针转回12，时间到了4:00":"从3:00经过了"+minute+"分钟";
+  let note;
+  if(minute===0)note="分针现在指向12。接下来每走过一个小格，就表示经过了1分钟。";
+  else if(minute===1)note="你看到分针只走过了一个小格。这个小小的距离，就是1分钟。";
+  else if(minute===5)note="分针从12走到1，经过了5个小格，也就是5分钟。";
+  else if(minute===20)note="分针指向数字4。从12到4经过4个大格，每个大格是5分钟，一共20分钟。";
+  else if(minute===60)note="分针转了一整圈，又回到12；时针从3走向4。经过60分钟，就是1小时。";
+  else note="分针走过了"+minute+"个小格，也就是"+minute+"分钟。看看时针的位置，是不是也在慢慢变化？";
+  $("observation").textContent=note;
+}
+$("prev").addEventListener("click",()=>{if(current>0){current--;renderPage()}});
+$("next").addEventListener("click",()=>{if(current<pages.length-1){current++;renderPage()}});
+renderPage();
 </script>
-</body></html>
+</body>
+</html>
