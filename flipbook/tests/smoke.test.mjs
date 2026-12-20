@@ -6,7 +6,7 @@ const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 
 test('flipbook uses PDF.js and reads selected files locally', () => {
   assert.match(html, /pdfjs\.getDocument/);
-  assert.match(html, /file\.arrayBuffer\(\)/);
+  assert.match(html, /f\.arrayBuffer\(\)/);
   assert.match(html, /type="file"[^>]*accept="application\/pdf/);
 });
 
