@@ -30,7 +30,22 @@ jobs:
           sparse-checkout: |
             flipbook
             .github/workflows
-          sparse-checkout-cone-mode: true
+            小学/数学/人教版/义务教育教科书 · 数学二年级上册.pdf
+          sparse-checkout-cone-mode: false
+      - name: Render selected textbook pages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          PDF='小学/数学/人教版/义务教育教科书 · 数学二年级上册.pdf'
+          mkdir -p flipbook/assets/grade2-time /tmp/grade2-pages
+          pdftoppm -f 95 -l 100 -jpeg -jpegopt quality=82 -r 110 "$PDF" /tmp/grade2-pages/page
+          for file in /tmp/grade2-pages/page-*.jpg; do
+            number="${file##*/page-}"
+            number="${number%.jpg}"
+            number=$((10#$number))
+            cp "$file" "flipbook/assets/grade2-time/page-$number.jpg"
+          done
+          test "$(find flipbook/assets/grade2-time -name '*.jpg' | wc -l)" -eq 6
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
