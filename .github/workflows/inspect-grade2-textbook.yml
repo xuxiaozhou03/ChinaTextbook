@@ -1,6 +1,9 @@
 name: Inspect grade 2 math textbook
 
 on:
+  push:
+    paths:
+      - ".github/workflows/inspect-grade2-textbook.yml"
   workflow_dispatch:
 
 permissions:
