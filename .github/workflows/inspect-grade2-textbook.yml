@@ -1,0 +1,54 @@
+name: Inspect grade 2 math textbook
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout selected textbook
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            小学/数学/人教版/义务教育教科书 · 数学二年级上册.pdf
+          sparse-checkout-cone-mode: false
+      - name: Extract page text and create page map
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          PDF='小学/数学/人教版/义务教育教科书 · 数学二年级上册.pdf'
+          pdfinfo "$PDF" | tee /tmp/pdfinfo.txt
+          PAGES=$(pdfinfo "$PDF" | awk '/^Pages:/ {print $2}')
+          mkdir -p /tmp/pages
+          : > /tmp/page-map.txt
+          for p in $(seq 1 "$PAGES"); do
+            pdftotext -layout -f "$p" -l "$p" "$PDF" "/tmp/pages/$p.txt"
+            python - "$p" "/tmp/pages/$p.txt" >> /tmp/page-map.txt <<'PY'
+          import re, sys
+          page, path = sys.argv[1], sys.argv[2]
+          text = open(path, encoding="utf-8", errors="ignore").read()
+          lines = [re.sub(r"\\s+", " ", x).strip() for x in text.splitlines()]
+          lines = [x for x in lines if x]
+          excerpt = " | ".join(lines[:5])[:260]
+          print(f"PAGE {page:>3}: {excerpt}")
+          PY
+          done
+          {
+            echo '## 人教版小学数学二年级上册：页码与内容索引'
+            echo
+            cat /tmp/pdfinfo.txt
+            echo
+            echo '每页前几行文字（用于确定适合做互动扩展的知识点）：'
+            cat /tmp/page-map.txt
+          } >> "$GITHUB_STEP_SUMMARY"
+          cp /tmp/page-map.txt page-map.txt
+      - name: Upload extracted page map
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade2-math-page-map
+          path: page-map.txt
